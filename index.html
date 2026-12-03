@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download TradeBook</title>
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #12141a;
+      --surface-hover: #1a1d25;
+      --border: #232732;
+      --text: #f3f4f6;
+      --muted: #8b92a2;
+      --accent: #d4aa5a;
+      --btn-primary-bg: #ffffff;
+      --btn-primary-text: #090a0d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #151923 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(212, 170, 90, 0.1);
+      border: 1px solid rgba(212, 170, 90, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 32px 22px 26px; }
+      .buttons { grid-template-columns: 1fr; }
+    }
+
+    .dl-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 15px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #171a22;
+      color: var(--text);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dl-btn:hover {
+      background: var(--surface-hover);
+      border-color: #363c4d;
+      transform: translateY(-1px);
+    }
+
+    .dl-btn.primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: var(--btn-primary-bg);
+    }
+
+    .dl-btn.primary:hover {
+      background: #e9ecf1;
+      border-color: #e9ecf1;
+    }
+
+    .dl-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dl-meta {
+      font-size: 12px;
+      opacity: 0.72;
+    }
+
+    .dl-feedback {
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    .guide {
+      text-align: left;
+      background: #0d0f14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .guide-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: #151820;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: #232836;
+      color: #ffffff;
+    }
+
+    .steps {
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: #c7cdd8;
+    }
+
+    .steps.active {
+      display: flex;
+    }
+
+    .steps li strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .footer-note a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-note a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span id="version-badge">Latest Release</span>
+    </div>
+
+    <h1>TradeBook</h1>
+    <p class="subtitle">Playbook &amp; trading journal. Fast, private, and 100% local on your machine.</p>
+
+    <div class="buttons">
+      <a id="btn-win" class="dl-btn"
+         href="https://github.com/joachimrigotti-max/tradebook-releases/releases/latest/download/TradeBook-Setup.exe">
+        <span class="dl-title">Download for Windows</span>
+        <span id="meta-win" class="dl-meta">TradeBook-Setup.exe</span>
+      </a>
+
+      <a id="btn-mac" class="dl-btn"
+         href="https://github.com/joachimrigotti-max/tradebook-releases/releases/latest/download/TradeBook-macOS.zip">
+        <span class="dl-title">Download for macOS</span>
+        <span id="meta-mac" class="dl-meta">Apple Silicon (.zip)</span>
+      </a>
+    </div>
+
+    <div id="dl-feedback" class="dl-feedback" aria-live="polite"></div>
+
+    <div class="pills">
+      <span class="pill">100% Local Data</span>
+      <span class="pill">No Account Required</span>
+      <span class="pill">1-Click In-App Updates</span>
+    </div>
+
+    <section class="guide">
+      <div class="guide-header">
+        <span class="guide-label">First-Time Install (30 sec)</span>
+        <div class="tabs" role="tablist">
+          <button id="tab-win" class="tab" type="button" onclick="selectOS('win')">Windows</button>
+          <button id="tab-mac" class="tab" type="button" onclick="selectOS('mac')">macOS</button>
+        </div>
+      </div>
+
+      <ol id="steps-win" class="steps">
+        <li><strong>1.</strong> If Microsoft Edge pauses the download, hover over it and click <strong>&hellip; &rarr; Keep &rarr; Show more &rarr; Keep anyway</strong>.</li>
+        <li><strong>2.</strong> Open <strong>TradeBook-Setup.exe</strong>. On the blue Windows SmartScreen warning, click <strong>More info &rarr; Run anyway</strong>, then click <strong>Install</strong>.</li>
+        <li><strong>3.</strong> You only do this once — future updates install automatically inside the app.</li>
+      </ol>
+
+      <ol id="steps-mac" class="steps">
+        <li><strong>1.</strong> Unzip <strong>TradeBook-macOS.zip</strong> and drag <strong>TradeBook.app</strong> into your <strong>Applications</strong> folder.</li>
+        <li><strong>2.</strong> On first launch, right-click <strong>TradeBook.app &rarr; Open</strong> (or click <strong>Open Anyway</strong> in <em>System Settings &rarr; Privacy &amp; Security</em>).</li>
+        <li><strong>3.</strong> You only do this once — future updates install automatically inside the app.</li>
+      </ol>
+    </section>
+
+    <p class="footer-note">
+      Need previous versions? <a href="https://github.com/joachimrigotti-max/tradebook-releases/releases" target="_blank" rel="noopener">View release archive</a>
+    </p>
+  </main>
+
+  <script>
+    const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
+    const detectedOS = /mac/i.test(ua) ? "mac" : "win";
+
+    function selectOS(os) {
+      const isWin = os === "win";
+      document.getElementById("btn-win").classList.toggle("primary", isWin);
+      document.getElementById("btn-mac").classList.toggle("primary", !isWin);
+      document.getElementById("tab-win").classList.toggle("active", isWin);
+      document.getElementById("tab-mac").classList.toggle("active", !isWin);
+      document.getElementById("steps-win").classList.toggle("active", isWin);
+      document.getElementById("steps-mac").classList.toggle("active", !isWin);
+    }
+
+    selectOS(detectedOS);
+
+    document.getElementById("btn-win").addEventListener("click", () => {
+      selectOS("win");
+      document.getElementById("dl-feedback").textContent = "Downloading TradeBook-Setup.exe — follow step 1 below if Edge pauses it.";
+    });
+
+    document.getElementById("btn-mac").addEventListener("click", () => {
+      selectOS("mac");
+      document.getElementById("dl-feedback").textContent = "Downloading TradeBook-macOS.zip — unzip and move to Applications.";
+    });
+
+    fetch("https://api.github.com/repos/joachimrigotti-max/tradebook-releases/releases/latest")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.tag_name) return;
+        document.getElementById("version-badge").textContent = "Latest · " + data.tag_name;
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const winAsset = assets.find((a) => a.name === "TradeBook-Setup.exe");
+        const macAsset = assets.find((a) => a.name === "TradeBook-macOS.zip");
+        if (winAsset && winAsset.size) {
+          document.getElementById("meta-win").textContent = "Windows Installer · " + (winAsset.size / 1048576).toFixed(1) + " MB";
+        }
+        if (macAsset && macAsset.size) {
+          document.getElementById("meta-mac").textContent = "Apple Silicon · " + (macAsset.size / 1048576).toFixed(1) + " MB";
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
